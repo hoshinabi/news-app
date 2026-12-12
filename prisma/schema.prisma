@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// 購読するRSSフィード
+model Feed {
+  id        Int       @id @default(autoincrement())
+  title     String
+  url       String    @unique
+  createdAt DateTime  @default(now())
+  articles  Article[]
+}
+
+/// 取得した記事
+model Article {
+  id          Int       @id @default(autoincrement())
+  feedId      Int
+  feed        Feed      @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  title       String
+  link        String    @unique
+  summary     String?
+  publishedAt DateTime?
+  isRead      Boolean   @default(false)
+  isHidden    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  @@index([publishedAt])
+  @@index([isHidden, isRead])
+}
+
+/// 除外したいキーワード
+model NgKeyword {
+  id        Int      @id @default(autoincrement())
+  word      String   @unique
+  createdAt DateTime @default(now())
+}

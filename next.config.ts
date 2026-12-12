@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Prisma はネイティブ依存を持つのでバンドルせずサーバー側で読み込む
+  serverExternalPackages: ["@prisma/client", "pg"],
   /* config options here */
   experimental: {
     agentFeedback: true,
